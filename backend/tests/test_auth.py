@@ -7,7 +7,7 @@ from backend.config import settings
 
 past = datetime.now(timezone.utc) - timedelta(minutes=1)
 expired = jwt.encode({"sub": "1", "exp": past}, settings.SECRET_KEY, algorithm="HS256")
-forged = jwt.encode({"sub": "1"}, "not_real_key", algorithm="HS256")
+forged = jwt.encode({"sub": "1"}, "not_real_key" * 3, algorithm="HS256")
 
 
 async def test_register(client):
