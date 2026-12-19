@@ -95,3 +95,14 @@ def make_task(client):
         return response.json()
 
     return _make
+
+
+@pytest.fixture
+def make_project(client):
+    async def _make(headers, **fields):
+        payload = {"name": "проект", **fields}
+        response = await client.post("/projects", json=payload, headers=headers)
+        assert response.status_code == 201
+        return response.json()
+
+    return _make
